@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Part Time Job Finder{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('index') }}">💼 PartTime Finder</a>
+  <div>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('jobs') }}">Find Jobs</a>
+    {% if session.user_id %}
+      {% if session.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin Panel</a>
+      {% else %}<a href="{{ url_for('my_applications') }}">My Applications</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Logout ({{ session.name }})</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="container">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+</body></html>

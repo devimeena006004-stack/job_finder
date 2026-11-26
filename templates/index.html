@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Find Part Time Jobs Near Your College</h1>
+  <p>{{ total }} jobs available • Earn while you learn</p>
+  <a class="btn light" href="{{ url_for('jobs') }}">Browse Jobs</a>
+  {% if not session.user_id %}<a class="btn light" href="{{ url_for('register') }}">Student Sign Up</a>{% endif %}
+</div>
+<h2>Latest Jobs</h2>
+<div class="grid">
+{% for j in jobs %}
+  <div class="card">
+    <h3>{{ j.title }}</h3>
+    <p class="muted">{{ j.company }}</p>
+    <span class="tag">{{ j.category }}</span><span class="tag">📍 {{ j.location }}</span>
+    <p>💰 {{ j.salary }}<br>🕒 {{ j.hours }}</p>
+    <a class="btn" href="{{ url_for('job_detail', job_id=j.id) }}">View Details</a>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

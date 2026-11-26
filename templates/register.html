@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card small"><h2>Student Registration</h2>
+<form method="post">
+  <label>Full Name</label><input name="name" required>
+  <label>Email</label><input type="email" name="email" required>
+  <label>Password</label><input type="password" name="password" minlength="4" required>
+  <label>College Name</label><input name="college" required>
+  <label>Your Area / Location (to find nearby jobs)</label><input name="area" placeholder="e.g. Tiruppur" required>
+  <button class="btn" type="submit">Register</button>
+</form></div>
+{% endblock %}

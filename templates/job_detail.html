@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ job.title }}</h2>
+  <p class="muted">{{ job.company }} • Posted on {{ job.posted }}</p>
+  <span class="tag">{{ job.category }}</span><span class="tag">📍 {{ job.location }}</span>
+  <p><b>💰 Salary:</b> {{ job.salary }}</p>
+  <p><b>🕒 Working Hours:</b> {{ job.hours }}</p>
+  <p><b>Job Details:</b><br>{{ job.description }}</p>
+  {% if applied %}<p class="flash success">✔ You have applied for this job.</p>
+  {% else %}
+  <form method="post" action="{{ url_for('apply', job_id=job.id) }}"><button class="btn" type="submit">Apply Now</button></form>
+  {% endif %}
+  <p><a href="{{ url_for('jobs') }}">← Back to jobs</a></p>
+</div>
+{% endblock %}

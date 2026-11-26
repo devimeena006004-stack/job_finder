@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search Part Time Jobs</h2>
+<form class="card filters" method="get">
+  <div><label>Search</label><input name="q" value="{{ q }}" placeholder="Job title, company..."></div>
+  <div><label>Location</label><select name="location"><option value="">All Locations</option>
+    {% for l in locations %}<option {{ 'selected' if l==sel_loc }}>{{ l }}</option>{% endfor %}</select></div>
+  <div><label>Category</label><select name="category"><option value="">All Categories</option>
+    {% for c in categories %}<option {{ 'selected' if c==sel_cat }}>{{ c }}</option>{% endfor %}</select></div>
+  <button class="btn" type="submit">Search</button>
+</form>
+{% if area %}<p class="muted">Jobs near <b>{{ area }}</b> are shown first.</p>{% endif %}
+<p class="muted">{{ jobs|length }} job(s) found</p>
+<div class="grid">
+{% for j in jobs %}
+  <div class="card">
+    <h3>{{ j.title }}</h3>
+    <p class="muted">{{ j.company }}</p>
+    <span class="tag">{{ j.category }}</span>
+    <span class="tag {{ 'near' if area and j.location|lower == area|lower }}">📍 {{ j.location }}{% if area and j.location|lower == area|lower %} • Near you{% endif %}</span>
+    <p>💰 {{ j.salary }}<br>🕒 {{ j.hours }}</p>
+    <a class="btn" href="{{ url_for('job_detail', job_id=j.id) }}">View & Apply</a>
+  </div>
+{% else %}<p>No jobs match your search.</p>{% endfor %}
+</div>
+{% endblock %}

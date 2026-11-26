@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<div class="card"><h3>Add New Job</h3>
+<form method="post">
+  <input name="title" placeholder="Job Title" required>
+  <input name="company" placeholder="Company Name" required>
+  <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+  <input name="location" placeholder="Location (e.g. Tiruppur)" required>
+  <input name="salary" placeholder="Salary (e.g. Rs. 300 / day)" required>
+  <input name="hours" placeholder="Working Hours (e.g. 4 PM - 8 PM)" required>
+  <textarea name="description" rows="3" placeholder="Job details" required></textarea>
+  <button class="btn" type="submit">Add Job</button>
+</form></div>
+
+<h3>All Jobs ({{ jobs|length }})</h3>
+<table><tr><th>Title</th><th>Company</th><th>Location</th><th>Salary</th><th></th></tr>
+{% for j in jobs %}<tr><td>{{ j.title }}</td><td>{{ j.company }}</td><td>{{ j.location }}</td><td>{{ j.salary }}</td>
+<td><form method="post" action="{{ url_for('delete_job', job_id=j.id) }}" onsubmit="return confirm('Delete this job?')">
+<button class="btn red" type="submit">Delete</button></form></td></tr>{% endfor %}
+</table>
+
+<h3 style="margin-top:30px">Student Applications ({{ apps|length }})</h3>
+<table><tr><th>Student</th><th>Email</th><th>College</th><th>Job</th><th>Date</th></tr>
+{% for a in apps %}<tr><td>{{ a.name }}</td><td>{{ a.email }}</td><td>{{ a.college }}</td><td>{{ a.title }}</td><td>{{ a.applied_on }}</td></tr>
+{% else %}<tr><td colspan="5">No applications yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Applications</h2>
+<table><tr><th>Job</th><th>Company</th><th>Location</th><th>Salary</th><th>Applied On</th></tr>
+{% for r in rows %}
+<tr><td><a href="{{ url_for('job_detail', job_id=r.id) }}">{{ r.title }}</a></td><td>{{ r.company }}</td>
+<td>{{ r.location }}</td><td>{{ r.salary }}</td><td>{{ r.applied_on }}</td></tr>
+{% else %}<tr><td colspan="5">You have not applied for any jobs yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}
